@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: it_asset_management
+      POSTGRES_USER: asset_app
+      POSTGRES_PASSWORD: change_me_local_only
+    ports: ["5432:5432"]
+    volumes: [ "asset_pgdata:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asset_app -d it_asset_management"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  asset_pgdata:
